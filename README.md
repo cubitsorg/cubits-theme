@@ -86,7 +86,7 @@ See [CONTRACT.md](CONTRACT.md) for the complete Liquid template contract, view m
 ## Using with an AI coding agent
 
 1. Run `cubits-theme login <your-host>` **yourself in your own terminal** so your token stays in `~/.config/cubits/theme.json` and never enters an AI chat prompt.
-2. Pull the design into a workspace folder and point your agent at [AGENTS.md](AGENTS.md) / [SKILL.md](SKILL.md) and [CONTRACT.md](CONTRACT.md).
+2. Run `cubits-theme pull <your-host> ./site`. `pull` automatically writes `CONTRACT.md`, `AGENTS.md`, and `CLAUDE.md` into `./site` (local-only—never uploaded) so Claude Code, Codex, Cursor, or Antigravity pick up the rules and Liquid contract automatically. `AGENTS.md` and `CLAUDE.md` are never overwritten on later pulls, so you can add church-specific brand notes there.
 3. Have the agent edit locally, run `cubits-theme check` → `cubits-theme push` → `cubits-theme preview`, and share the preview URL with you before running `cubits-theme publish`.
 
 ## Environment variables

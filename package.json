@@ -1,6 +1,6 @@
 {
   "name": "cubits-theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Command-line tool to sync, validate, preview, and publish a Cubits church website design.",
   "type": "module",
   "license": "MIT",

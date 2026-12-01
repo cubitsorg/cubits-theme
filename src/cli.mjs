@@ -14,8 +14,31 @@ import { parseArgs } from 'node:util';
 import { Liquid } from 'liquidjs';
 import { checkSettingsJson } from './settings-check.mjs';
 
-const PKG_PATH = fileURLToPath(new URL('../package.json', import.meta.url));
-export const VERSION = JSON.parse(fs.readFileSync(PKG_PATH, 'utf8')).version;
+const PKG_DIR = fileURLToPath(new URL('..', import.meta.url));
+export const VERSION = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'package.json'), 'utf8')).version;
+
+const CLAUDE_MD = `# Cubits Website Design\n\nRead [AGENTS.md](AGENTS.md) and [CONTRACT.md](CONTRACT.md) before editing this design.\n`;
+
+/**
+ * Writes local-only reference docs into a pulled design folder so editors and AI agents find them
+ * automatically. `CONTRACT.md` stays fresh on every pull; `AGENTS.md` and `CLAUDE.md` are created
+ * only if missing so church-specific notes are never overwritten. Root files are never uploaded.
+ */
+function writeWorkspaceDocs(dir) {
+  const contractSrc = path.join(PKG_DIR, 'CONTRACT.md');
+  if (fs.existsSync(contractSrc)) {
+    fs.copyFileSync(contractSrc, path.join(dir, 'CONTRACT.md'));
+  }
+  const agentsDest = path.join(dir, 'AGENTS.md');
+  const agentsSrc = path.join(PKG_DIR, 'AGENTS.md');
+  if (!fs.existsSync(agentsDest) && fs.existsSync(agentsSrc)) {
+    fs.copyFileSync(agentsSrc, agentsDest);
+  }
+  const claudeDest = path.join(dir, 'CLAUDE.md');
+  if (!fs.existsSync(claudeDest)) {
+    fs.writeFileSync(claudeDest, CLAUDE_MD);
+  }
+}
 
 /** The only paths a design's code may hold. */
 export const THEME_PATH =
@@ -508,6 +531,7 @@ async function pull(rest, force, io) {
   const files = {};
   for (const [p, body] of bodies) files[p] = sha(body);
   writeState(dir, { host, base_version: listing?.version ?? null, files, church });
+  writeWorkspaceDocs(dir);
   io.out(
     `Pulled ${plural(bodies.size, 'file')} from ${origin} into ${dir} (version ${short(listing?.version)}): ` +
       `${church.length} ${church.length === 1 ? 'is' : 'are'} your church's code changes, the rest the design's.`,
