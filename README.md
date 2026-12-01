@@ -41,18 +41,26 @@ npx github:cubitsorg/cubits-theme --help
    cd ./site
    ```
 
-4. **Edit, validate, and push** your changes:
+   `pull` downloads all of your design's files plus local-only docs (`CONTRACT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) that are never uploaded.
+
+4. **Use your agent** *(recommended)*: open your AI coding agent (Claude Code, Codex, Cursor, Antigravity, etc.) inside `./site` and paste this starter prompt:
+
+   > Read `AGENTS.md` and `CONTRACT.md` to learn how this Cubits website design works and the rules for editing it. Run `cubits-theme status`, inspect our current layout, CSS, and `config/settings.json`, and run `cubits-theme preview` to give me a clickable link to our current draft site. Summarize what we have today and wait for my instructions before editing or publishing anything.
+
+   Click the preview link your agent gives you, look at your site, and tell it what you want changed. Each time your agent pushes a draft edit, just **refresh that preview tab** (links last 30 minutes; your agent can mint a fresh one anytime). When you love the result, tell your agent to **publish** it live.
+
+5. **Or edit by hand** in your own editor:
 
    ```bash
    cubits-theme status        # see local edits and church overrides
    cubits-theme check         # validate Liquid syntax and config/settings.json
    cubits-theme push          # upload changed files to your church's draft
-   cubits-theme preview       # print a signed preview URL for the draft
+   cubits-theme preview       # print a signed 30-minute preview URL for the draft
    ```
 
    Or run `cubits-theme watch` to print a preview link and automatically push every saved change.
 
-5. **Publish** when the preview looks right:
+6. **Publish** when the preview looks right:
 
    ```bash
    cubits-theme publish
@@ -86,8 +94,9 @@ See [CONTRACT.md](CONTRACT.md) for the complete Liquid template contract, view m
 ## Using with an AI coding agent
 
 1. Run `cubits-theme login <your-host>` **yourself in your own terminal** so your token stays in `~/.config/cubits/theme.json` and never enters an AI chat prompt.
-2. Run `cubits-theme pull <your-host> ./site`. `pull` automatically writes `CONTRACT.md`, `AGENTS.md`, and `CLAUDE.md` into `./site` (local-only—never uploaded) so Claude Code, Codex, Cursor, or Antigravity pick up the rules and Liquid contract automatically. `AGENTS.md` and `CLAUDE.md` are never overwritten on later pulls, so you can add church-specific brand notes there.
-3. Have the agent edit locally, run `cubits-theme check` → `cubits-theme push` → `cubits-theme preview`, and share the preview URL with you before running `cubits-theme publish`.
+2. Run `cubits-theme pull <your-host> ./site`. `pull` automatically writes `CONTRACT.md`, `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` into `./site` (local-only—never uploaded) so your agent picks up the rules and Liquid contract automatically. `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` are never overwritten on later pulls, so you can add church-specific brand notes there.
+3. Paste the starter prompt from step 4 above (or jump straight in with *"Read `AGENTS.md` and `CONTRACT.md`, edit …, validate with `cubits-theme check`, push to draft, and give me a `cubits-theme preview` link"*).
+4. Review the preview tab and only tell the agent to **publish** once it looks right.
 
 ## Environment variables
 

@@ -8,8 +8,9 @@ Read [CONTRACT.md](CONTRACT.md) before editing Liquid templates, CSS, JS, or `co
 2. **Never commit or write secrets into theme files.** Published theme files are public.
 3. **Edit minimally (overlay model).** Touch only the files needed for the requested change. Leaving untouched files identical to the base design ensures future Cubits design updates reach the site automatically.
 4. **Always validate before pushing:** run `cubits-theme check` after edits. Fix every Liquid error and `config/settings.json` warning before pushing.
-5. **Never run `cubits-theme publish` without explicit human approval.** Always push to the draft, run `cubits-theme preview`, share the preview URL (and inspect it if you have a browser tool), and wait for the user to say to publish.
-6. **Handle conflicts safely.** If `push` returns a `409 THEME_DRAFT_CHANGED` error, do **not** run `pull --force` without backing up local edits first — `pull --force` overwrites local files.
+5. **Give the user a clickable preview link early and often.** `cubits-theme preview` is read-only and mints a 30-minute uncached draft URL on the live renderer—run it during orientation so the user can view their site immediately, and after each `cubits-theme push`, remind them to refresh that preview tab (or mint a fresh URL if it is close to expiring). If you have a browser/screenshot tool, visually verify desktop and mobile layouts on the preview URL yourself before reporting back.
+6. **Never run `cubits-theme publish` without explicit human approval.** `push` only updates the draft; `publish` updates the live public site. Always tell the user to refresh their preview tab and say when they are ready to **publish** live.
+7. **Handle conflicts safely.** If `push` returns a `409 THEME_DRAFT_CHANGED` error, do **not** run `pull --force` without backing up local edits first — `pull --force` overwrites local files.
 
 ## Standard loop
 

@@ -17,12 +17,13 @@ import { checkSettingsJson } from './settings-check.mjs';
 const PKG_DIR = fileURLToPath(new URL('..', import.meta.url));
 export const VERSION = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'package.json'), 'utf8')).version;
 
-const CLAUDE_MD = `# Cubits Website Design\n\nRead [AGENTS.md](AGENTS.md) and [CONTRACT.md](CONTRACT.md) before editing this design.\n`;
+const AGENT_POINTER_MD = `# Cubits Website Design\n\nRead [AGENTS.md](AGENTS.md) and [CONTRACT.md](CONTRACT.md) before editing this design.\n`;
 
 /**
  * Writes local-only reference docs into a pulled design folder so editors and AI agents find them
- * automatically. `CONTRACT.md` stays fresh on every pull; `AGENTS.md` and `CLAUDE.md` are created
- * only if missing so church-specific notes are never overwritten. Root files are never uploaded.
+ * automatically. `CONTRACT.md` stays fresh on every pull; `AGENTS.md`, `CLAUDE.md`, and
+ * `GEMINI.md` are created only if missing so church-specific notes are never overwritten. Root
+ * files are never uploaded.
  */
 function writeWorkspaceDocs(dir) {
   const contractSrc = path.join(PKG_DIR, 'CONTRACT.md');
@@ -34,9 +35,9 @@ function writeWorkspaceDocs(dir) {
   if (!fs.existsSync(agentsDest) && fs.existsSync(agentsSrc)) {
     fs.copyFileSync(agentsSrc, agentsDest);
   }
-  const claudeDest = path.join(dir, 'CLAUDE.md');
-  if (!fs.existsSync(claudeDest)) {
-    fs.writeFileSync(claudeDest, CLAUDE_MD);
+  for (const name of ['CLAUDE.md', 'GEMINI.md']) {
+    const dest = path.join(dir, name);
+    if (!fs.existsSync(dest)) fs.writeFileSync(dest, AGENT_POINTER_MD);
   }
 }
 

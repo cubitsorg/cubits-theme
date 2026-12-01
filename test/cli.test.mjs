@@ -266,13 +266,14 @@ test('pull writes the files and base_version, and supports re-pull without repea
   assert.equal(fs.readFileSync(path.join(dir, 'assets/theme.css'), 'utf8'), 'body { color: #333; }\n');
 });
 
-test('pull writes CONTRACT.md, AGENTS.md, and CLAUDE.md without affecting sync or overwriting custom agent notes', async () => {
+test('pull writes CONTRACT.md, AGENTS.md, CLAUDE.md, and GEMINI.md without affecting sync or overwriting custom agent notes', async () => {
   const dir = await loggedInPull();
   const bundledContract = fs.readFileSync(fileURLToPath(new URL('../CONTRACT.md', import.meta.url)), 'utf8');
   const bundledAgents = fs.readFileSync(fileURLToPath(new URL('../AGENTS.md', import.meta.url)), 'utf8');
   assert.equal(fs.readFileSync(path.join(dir, 'CONTRACT.md'), 'utf8'), bundledContract);
   assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), bundledAgents);
   assert.match(fs.readFileSync(path.join(dir, 'CLAUDE.md'), 'utf8'), /AGENTS\.md.*CONTRACT\.md/);
+  assert.match(fs.readFileSync(path.join(dir, 'GEMINI.md'), 'utf8'), /AGENTS\.md.*CONTRACT\.md/);
 
   // Root markdown files do not dirty status, check, or push.
   out.length = 0;
@@ -284,14 +285,16 @@ test('pull writes CONTRACT.md, AGENTS.md, and CLAUDE.md without affecting sync o
   assert.equal(await cli(['push', 'site']), 0);
   assert.equal(api.patches().length, 0);
 
-  // Subsequent pull refreshes CONTRACT.md but preserves user edits in AGENTS.md and CLAUDE.md.
+  // Subsequent pull refreshes CONTRACT.md but preserves user edits in AGENTS.md, CLAUDE.md, and GEMINI.md.
   fs.writeFileSync(path.join(dir, 'CONTRACT.md'), 'stale\n');
   fs.writeFileSync(path.join(dir, 'AGENTS.md'), '# Our church brand notes\n');
   fs.writeFileSync(path.join(dir, 'CLAUDE.md'), '# Custom Claude note\n');
+  fs.writeFileSync(path.join(dir, 'GEMINI.md'), '# Custom Gemini note\n');
   assert.equal(await cli(['pull', 'site']), 0, err.join('\n'));
   assert.equal(fs.readFileSync(path.join(dir, 'CONTRACT.md'), 'utf8'), bundledContract);
   assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), '# Our church brand notes\n');
   assert.equal(fs.readFileSync(path.join(dir, 'CLAUDE.md'), 'utf8'), '# Custom Claude note\n');
+  assert.equal(fs.readFileSync(path.join(dir, 'GEMINI.md'), 'utf8'), '# Custom Gemini note\n');
 });
 
 test('pull writes the design and the church files and records which are the church\'s', async () => {

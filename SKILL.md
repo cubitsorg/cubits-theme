@@ -42,12 +42,12 @@ Tokens live in `~/.config/cubits/theme.json` (`0600`), keyed by church host (e.g
    cubits-theme push
    ```
    Use `cubits-theme push --mirror` only when intentionally deleting church-added/overridden files that were removed locally.
-7. **Preview** the draft:
+7. **Preview** the draft (safe to run during initial orientation too so the user can look at their site right away):
    ```bash
    cubits-theme preview
    ```
-   (Use `--url-only` to capture just the URL for a browser check.) Under preview, any template render error shows a red `.liquid-error` box naming the file and error.
-8. **Stop before publishing.** Share the preview link with the user and wait for explicit approval before running:
+   This mints a 30-minute uncached draft URL (`--url-only` for scripts). Under preview, any template render error shows a red `.liquid-error` box naming the file and error. If you have a browser tool, verify desktop and mobile layouts on the preview URL, then tell the user to refresh their preview tab (or mint a fresh link if expired).
+8. **Stop before publishing.** `push` only updates the draft; `publish` updates the live site. Ask the user to review the preview and wait for explicit approval to publish before running:
    ```bash
    cubits-theme publish
    ```
