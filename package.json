@@ -1,0 +1,46 @@
+{
+  "name": "cubits-theme",
+  "version": "1.0.0",
+  "description": "Command-line tool to sync, validate, preview, and publish a Cubits church website design.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "bin": {
+    "cubits-theme": "./bin/cubits-theme.mjs"
+  },
+  "exports": {
+    ".": "./src/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "CONTRACT.md",
+    "AGENTS.md",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cubitsorg/cubits-theme.git"
+  },
+  "homepage": "https://github.com/cubitsorg/cubits-theme#readme",
+  "bugs": {
+    "url": "https://github.com/cubitsorg/cubits-theme/issues"
+  },
+  "keywords": [
+    "cubits",
+    "liquid",
+    "theme",
+    "cli",
+    "church"
+  ],
+  "dependencies": {
+    "liquidjs": "^10.31.0"
+  }
+}
